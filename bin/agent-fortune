@@ -1,7 +1,8 @@
 #!/bin/sh
 # agent-fortune: print one random fortune about AI coding agents.
-# Usage: agent-fortune [--list] [--json] [-h]
+# Usage: agent-fortune [--list] [--json] [--seed N] [-h]
 # --json prints {"systemMessage": "..."} (for Claude Code hooks).
+# --seed N picks the same fortune every time for the same N.
 set -u
 here=$(cd "$(dirname "$0")" && pwd -P)
 file=${AGENT_FORTUNES_FILE:-$here/../fortunes/agent-fortunes}
@@ -9,16 +10,24 @@ file=${AGENT_FORTUNES_FILE:-$here/../fortunes/agent-fortunes}
 
 count() { awk 'BEGIN{RS="\n%\n"} /[^[:space:]]/{n++} END{print n+0}' "$file"; }
 
-case "${1:-}" in
-  --list) count; exit 0 ;;
-  -h|--help) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
-  --json) mode=json ;;
-  "") mode=text ;;
-  *) echo "agent-fortune: unknown option $1" >&2; exit 2 ;;
-esac
+mode=text
+seed=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --list) count; exit 0 ;;
+    -h|--help) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --json) mode=json ;;
+    --seed)
+      [ $# -ge 2 ] || { echo "agent-fortune: --seed needs a number" >&2; exit 2; }
+      case "$2" in ''|*[!0-9]*) echo "agent-fortune: --seed needs a non-negative integer" >&2; exit 2 ;; esac
+      seed=$2; shift ;;
+    *) echo "agent-fortune: unknown option $1" >&2; exit 2 ;;
+  esac
+  shift
+done
 
 # seed from /dev/urandom when available, else clock + pid
-seed=$(od -An -N4 -tu4 /dev/urandom 2>/dev/null | tr -d ' \n')
+[ -n "$seed" ] || seed=$(od -An -N4 -tu4 /dev/urandom 2>/dev/null | tr -d ' \n')
 [ -n "$seed" ] || seed=$(date +%s)$$
 
 awk -v seed="$seed" -v mode="$mode" '

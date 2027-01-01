@@ -17,6 +17,8 @@ n=$(awk 'BEGIN{RS="\n%\n"} /[^[:space:]]/{n++} END{print n+0}' "$F")
 bad_lines=$(awk 'BEGIN{RS="\n%\n"} {c=split($0,a,"\n"); if(a[c]=="")c--; if(c>2)print NR}' "$F")
 [ -z "$bad_lines" ]; check $? "every entry is at most 2 lines"
 out=$("$here/bin/agent-fortune"); [ -n "$out" ] && ! printf '%s' "$out" | grep -q '^%$'; check $? "agent-fortune prints an entry"
+[ "$("$here/bin/agent-fortune" --seed 5)" = "$("$here/bin/agent-fortune" --seed 5)" ]; check $? "--seed is repeatable"
+"$here/bin/agent-fortune" --seed nope 2>/dev/null; [ $? = 2 ]; check $? "--seed rejects a non-number"
 "$here/bin/agent-fortune" --json | python3 -c 'import json,sys;json.load(sys.stdin)["systemMessage"]'; check $? "--json is valid JSON"
 
 cat > "$S" <<'J'
