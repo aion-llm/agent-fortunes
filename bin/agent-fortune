@@ -1,8 +1,9 @@
 #!/bin/sh
 # agent-fortune: print one random fortune about AI coding agents.
-# Usage: agent-fortune [--list] [--json] [--seed N] [-h]
+# Usage: agent-fortune [--list] [--json] [--seed N] [--match WORD] [-h]
 # --json prints {"systemMessage": "..."} (for Claude Code hooks).
 # --seed N picks the same fortune every time for the same N.
+# --match WORD only picks among fortunes containing WORD (case-insensitive).
 set -u
 here=$(cd "$(dirname "$0")" && pwd -P)
 file=${AGENT_FORTUNES_FILE:-$here/../fortunes/agent-fortunes}
@@ -12,15 +13,19 @@ count() { awk 'BEGIN{RS="\n%\n"} /[^[:space:]]/{n++} END{print n+0}' "$file"; }
 
 mode=text
 seed=
+match=
 while [ $# -gt 0 ]; do
   case "$1" in
     --list) count; exit 0 ;;
-    -h|--help) sed -n '2,5p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --json) mode=json ;;
     --seed)
       [ $# -ge 2 ] || { echo "agent-fortune: --seed needs a number" >&2; exit 2; }
       case "$2" in ''|*[!0-9]*) echo "agent-fortune: --seed needs a non-negative integer" >&2; exit 2 ;; esac
       seed=$2; shift ;;
+    --match)
+      [ $# -ge 2 ] && [ -n "$2" ] || { echo "agent-fortune: --match needs a word" >&2; exit 2; }
+      match=$2; shift ;;
     *) echo "agent-fortune: unknown option $1" >&2; exit 2 ;;
   esac
   shift
@@ -30,11 +35,14 @@ done
 [ -n "$seed" ] || seed=$(od -An -N4 -tu4 /dev/urandom 2>/dev/null | tr -d ' \n')
 [ -n "$seed" ] || seed=$(date +%s)$$
 
-awk -v seed="$seed" -v mode="$mode" '
+awk -v seed="$seed" -v mode="$mode" -v match_word="$match" '
 BEGIN { RS = "\n%\n"; srand(seed) }
-/[^[:space:]]/ { sub(/\n+$/, ""); e[++n] = $0 }
+/[^[:space:]]/ {
+  sub(/\n+$/, "")
+  if (match_word == "" || index(tolower($0), tolower(match_word))) e[++n] = $0
+}
 END {
-  if (n == 0) exit 1
+  if (n == 0) { if (match_word != "") print "agent-fortune: no fortune matches \"" match_word "\"" > "/dev/stderr"; exit 1 }
   s = e[int(rand() * n) + 1]
   if (mode == "json") {
     gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); gsub(/\n/, "\\n", s)

@@ -22,6 +22,8 @@ grep -q -i -E '/(Users|home)/|@[a-z0-9-]+\.[a-z]{2,}|https?://|(sk|ghp|gho)[-_][
 out=$("$here/bin/agent-fortune"); [ -n "$out" ] && ! printf '%s' "$out" | grep -q '^%$'; check $? "agent-fortune prints an entry"
 [ "$("$here/bin/agent-fortune" --seed 5)" = "$("$here/bin/agent-fortune" --seed 5)" ]; check $? "--seed is repeatable"
 "$here/bin/agent-fortune" --seed nope 2>/dev/null; [ $? = 2 ]; check $? "--seed rejects a non-number"
+"$here/bin/agent-fortune" --match TESTS | grep -qi tests; check $? "--match picks a fortune containing the word"
+"$here/bin/agent-fortune" --match zzzqqq 2>/dev/null; [ $? = 1 ]; check $? "--match with no hit exits 1"
 "$here/bin/agent-fortune" --json | python3 -c 'import json,sys;json.load(sys.stdin)["systemMessage"]'; check $? "--json is valid JSON"
 
 cat > "$S" <<'J'

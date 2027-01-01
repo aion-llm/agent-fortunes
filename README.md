@@ -18,7 +18,7 @@ git clone https://github.com/aion-llm/agent-fortunes && cd agent-fortunes
 ./install.sh shell        # prints a line for your rc file; or: ./install.sh claude
 ```
 
-Run `bin/agent-fortune` directly any time. `--list` prints the entry count, `--json` prints `{"systemMessage": "..."}`. `--seed N` picks the same fortune for the same `N` (handy for demos and tests).
+Run `bin/agent-fortune` directly any time. `--list` prints the entry count, `--json` prints `{"systemMessage": "..."}`. `--seed N` picks the same fortune for the same `N` (handy for demos and tests). `--match WORD` only picks among fortunes that contain `WORD`.
 Every `install.sh` subcommand accepts `--dry-run` (shows what would change, changes nothing).
 
 ## Add an entry
