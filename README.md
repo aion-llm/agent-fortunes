@@ -3,7 +3,7 @@
 > Fine-tuned wisdom, one cookie at a time.
 
 Fortune-cookie wisdom about AI coding agents, printed in your terminal.
-120 fortunes, one POSIX `sh` script, no dependencies (works without `fortune` installed).
+Over a hundred fortunes (`agent-fortune --list` prints the exact count), one POSIX `sh` script, no dependencies (works without `fortune` installed).
 
 ```
 $ agent-fortune
