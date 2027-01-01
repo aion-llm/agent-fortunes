@@ -281,3 +281,10 @@ Go slow on the prompt, fast on the typing.
 A good report says what was not checked. A great one says why.
 %
 The honest agent admits a guess before you find it.
+%
+An unattended agent needs a heartbeat, a budget and a way to say it is stuck.
+%
+The overnight run that prints nothing either went perfectly or died quietly. Check which.
+%
+Set the alarm for the agent, not for yourself.
+%
