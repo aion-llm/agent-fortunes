@@ -34,6 +34,22 @@ Append to `fortunes/agent-fortunes`: your text (at most 2 lines), then a line co
 | `install.sh uninstall` | Removes only our hook. If the file is unchanged since install, restores the original byte for byte; otherwise removes just our entry (keeping a `.pre-uninstall.bak`). |
 | `install.sh opencode` | Prints a manual snippet. Installs nothing. |
 
+### What `install.sh claude` writes
+
+After it runs, `~/.claude/settings.json` gains one entry (the path below is wherever you cloned the repo):
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "\"/path/to/agent-fortunes/bin/agent-fortune\" --json" } ] }
+    ]
+  }
+}
+```
+
+Everything else in the file is left as it was. Run `./install.sh --dry-run claude` first to see the exact change.
+
 ### Claude Code: verified in the docs
 
 Source: https://code.claude.com/docs/en/hooks
