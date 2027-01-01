@@ -263,3 +263,9 @@ The command you approved without reading is the one that reads you.
 A sandbox is a promise about where the mess will be.
 %
 Ask for the smallest permission that still works, then ask for less.
+%
+A test you cannot make fail is decoration.
+%
+Fix the bug, then write the test that would have caught it, in that order or the other.
+%
+If the fix is to delete the test, read the test again.
