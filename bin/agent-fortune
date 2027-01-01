@@ -1,0 +1,34 @@
+#!/bin/sh
+# agent-fortune: print one random fortune about AI coding agents.
+# Usage: agent-fortune [--list] [--json] [-h]
+# --json prints {"systemMessage": "..."} (for Claude Code hooks).
+set -u
+here=$(cd "$(dirname "$0")" && pwd -P)
+file=${AGENT_FORTUNES_FILE:-$here/../fortunes/agent-fortunes}
+[ -r "$file" ] || { echo "agent-fortune: cannot read $file" >&2; exit 1; }
+
+count() { awk 'BEGIN{RS="\n%\n"} /[^[:space:]]/{n++} END{print n+0}' "$file"; }
+
+case "${1:-}" in
+  --list) count; exit 0 ;;
+  -h|--help) sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --json) mode=json ;;
+  "") mode=text ;;
+  *) echo "agent-fortune: unknown option $1" >&2; exit 2 ;;
+esac
+
+# seed from /dev/urandom when available, else clock + pid
+seed=$(od -An -N4 -tu4 /dev/urandom 2>/dev/null | tr -d ' \n')
+[ -n "$seed" ] || seed=$(date +%s)$$
+
+awk -v seed="$seed" -v mode="$mode" '
+BEGIN { RS = "\n%\n"; srand(seed) }
+/[^[:space:]]/ { sub(/\n+$/, ""); e[++n] = $0 }
+END {
+  if (n == 0) exit 1
+  s = e[int(rand() * n) + 1]
+  if (mode == "json") {
+    gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); gsub(/\n/, "\\n", s)
+    printf "{\"systemMessage\": \"%s\"}\n", s
+  } else print s
+}' "$file"

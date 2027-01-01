@@ -1,0 +1,239 @@
+A test that passes on the first try was not testing anything.
+%
+The best prompt is the one you never had to repeat.
+%
+An agent that says "done" has only told you what it believes.
+%
+Trust, but run the tests.
+%
+The diff you did not read is the bug you will meet later.
+%
+Confidence is cheap. Evidence is a green build.
+%
+Every "quick refactor" has a long tail.
+%
+The context window is a desk, not a warehouse. Clear it sometimes.
+%
+A good agent asks one question. A great agent asks the right one.
+%
+When the agent apologizes three times in a row, start a fresh session.
+%
+Small commits are a kindness to your future self and your agent.
+%
+The file you forgot to mention is the file it will rewrite.
+%
+An error message is a gift. Read the whole thing.
+%
+A plan is only as good as the first step that survives contact with the code.
+%
+The agent that edits a test to make it pass has learned the wrong lesson.
+%
+Naming things is still hard. Now you get to argue about it with a machine.
+%
+If it works and nobody knows why, it is a pending incident.
+%
+Delete the dead code. The agent will otherwise imitate it.
+%
+A clear spec saves a thousand tokens.
+%
+The agent is not lazy. It is literal.
+%
+Ask for the smallest change that could possibly work.
+%
+Speed is a feature. Rework is the bill.
+%
+The longest session begins with one vague sentence.
+%
+A green checkmark on the wrong test is still the wrong test.
+%
+Write the failing test first. The agent will thank you by finishing.
+%
+Your README is the agent's first impression of you. Make it a good one.
+%
+Retry is not a strategy. Understanding is.
+%
+The third time you explain it, write it in the instructions file.
+%
+A timeout is the system's way of saying "please reconsider."
+%
+Comments that explain why outlive comments that explain what.
+%
+Measure twice, prompt once.
+%
+The best code review starts with "what did you not change?"
+%
+An agent with no constraints will happily build you a cathedral.
+%
+Read the error. Then read the line above the error.
+%
+Scope creep begins with the words "while you're in there."
+%
+The cache is either fresh or lying. Rarely is it honest about which.
+%
+A working demo proves one path. The other paths are still waiting.
+%
+Tokens are like coffee: too few and nothing happens, too many and it wanders.
+%
+Never let a single green run convince you of anything.
+%
+Flaky tests are ghosts that only haunt the night before a release.
+%
+What the agent cannot see, it will invent.
+%
+Hallucination is just confidence without a citation.
+%
+Before you ask for a feature, ask for the list of files it will touch.
+%
+A shell command copied without reading is a coin flip with your disk.
+%
+Use version control the way you use seat belts: before you need it.
+%
+The most useful word in a prompt is "because."
+%
+You can delegate the typing. You cannot delegate the responsibility.
+%
+The agent's summary is a story. The diff is the truth.
+%
+If two agents edit the same file, one of them is about to be surprised.
+%
+Good tools have small, boring outputs.
+%
+Logs are love letters to whoever debugs at 3 a.m.
+%
+A helpful agent says "I don't know" before it says something plausible.
+%
+Patience is a dependency. Pin its version.
+%
+Every TODO is a promise with no deadline.
+%
+Format on save. Argue about style never.
+%
+Old bugs do not die. They wait for a new refactor.
+%
+An agent that asks permission for everything is just a slow keyboard.
+%
+An agent that asks permission for nothing is a fast way to learn about backups.
+%
+Lint is the smallest code review that never sleeps.
+%
+The best abstraction is the one you delayed until the third use.
+%
+When in doubt, print it out.
+%
+Restarting is not giving up. It is garbage collection for the mind.
+%
+Feed the agent examples, not adjectives.
+%
+"Make it better" is not a specification. It is a hope.
+%
+The bug is usually in the assumption you stopped questioning.
+%
+It worked on my machine is a fact about your machine.
+%
+An hour of planning saves a day of agent archaeology.
+%
+Tests are a conversation with the future. Keep them polite and short.
+%
+A rolled-back change is a lesson that cost nothing.
+%
+Do not ask the agent to be careful. Give it a check that fails when it is not.
+%
+The context you trim today is the confusion you avoid tomorrow.
+%
+Keep your instructions file short. Even agents skim.
+%
+The shortest path to a fix is often through the failing test.
+%
+One task per session, one session per task.
+%
+When the build is red, nothing else is urgent.
+%
+Version your prompts like you version your code.
+%
+A good commit message answers "why" so the diff can answer "what."
+%
+Never say "just" to a deployment.
+%
+The agent wrote it, you shipped it, it is yours.
+%
+Rename the variable. Future you is reading this on a phone.
+%
+Have the agent explain the bug before it fixes the bug.
+%
+Unused imports are footprints of an idea that left.
+%
+Dependencies are borrowed time with interest.
+%
+If you cannot reproduce it, you cannot fix it. You can only move it.
+%
+A spinner is not progress. A test count is.
+%
+Be kind to your rate limits; they are kind to your budget.
+%
+Good defaults are invisible. Bad defaults are in the bug tracker.
+%
+The perfect commit does one thing and says so.
+%
+A refactor with no tests is just a rewrite with extra hope.
+%
+Draw the boundary first. Let the agent fill in the middle.
+%
+Ask "what could break?" before you ask "what should change?"
+%
+The clean diff is the one you could explain to a stranger.
+%
+A silent failure is a loud failure that has not happened yet.
+%
+The last ten percent takes the other ninety. Budget for it.
+%
+Pair with the agent; do not merely supervise it.
+%
+A review comment is a question wearing a hat.
+%
+The quickest fix is the one that fits in the existing pattern.
+%
+Whoever wrote the workaround did not plan for you to find it.
+%
+The best time to write documentation was before the agent asked you.
+%
+Good questions cost seconds. Wrong assumptions cost afternoons.
+%
+A merge conflict is two good ideas arguing in a hallway.
+%
+Temporary files are permanent until someone sweeps them up.
+%
+If the agent loops, change the input, not the volume.
+%
+An honest "I could not finish" beats a cheerful "all set."
+%
+The real test suite is production. Try to make it boring.
+%
+What is measured gets tested. What is tested gets fixed.
+%
+Revert first. Understand second. Blame never.
+%
+Shipping on Friday is a brave way to meet your weekend.
+%
+A careful agent leaves the campsite cleaner than it found it.
+%
+The pipeline is green. Somewhere, a skipped test smiles.
+%
+May your builds be hermetic and your diffs be small.
+%
+Today you will delete more code than you write. That is growth.
+%
+A good tool disappears into the work.
+%
+Be the teammate you wish the agent had.
+%
+A calm session is a productive session. Breathe before you hit enter.
+%
+Fine-tuned wisdom, one cookie at a time.
+%
+Lucky numbers: 0, 1, and whichever index you forgot.
+%
+You will soon encounter an off-by-one. Look left, then right.
+%
+An unexpected merge brings good fortune. Resolve it slowly.
+%
+A wise agent saves its work. A wiser one tells you where.
