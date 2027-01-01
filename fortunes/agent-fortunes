@@ -269,3 +269,9 @@ A test you cannot make fail is decoration.
 Fix the bug, then write the test that would have caught it, in that order or the other.
 %
 If the fix is to delete the test, read the test again.
+%
+The fastest agent is the one that got it right the first time, slowly.
+%
+Three parallel agents means three things to review. Plan for the review.
+%
+Go slow on the prompt, fast on the typing.
