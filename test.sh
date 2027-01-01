@@ -16,6 +16,9 @@ n=$(awk 'BEGIN{RS="\n%\n"} /[^[:space:]]/{n++} END{print n+0}' "$F")
 [ "$n" -ge 100 ] && [ "$("$here/bin/agent-fortune" --list)" = "$n" ]; check $? "fortune file parses ($n entries, --list matches)"
 bad_lines=$(awk 'BEGIN{RS="\n%\n"} {c=split($0,a,"\n"); if(a[c]=="")c--; if(c>2)print NR}' "$F")
 [ -z "$bad_lines" ]; check $? "every entry is at most 2 lines"
+dups=$(awk 'BEGIN{RS="\n%\n"} /[^[:space:]]/{k=tolower($0); gsub(/[[:space:]]+/," ",k); if(k in s)print; s[k]=1}' "$F")
+[ -z "$dups" ]; check $? "no duplicate fortunes"
+grep -q -i -E '/(Users|home)/|@[a-z0-9-]+\.[a-z]{2,}|https?://|(sk|ghp|gho)[-_][A-Za-z0-9]{8,}' "$F"; [ $? = 1 ]; check $? "no paths, emails, links or tokens in fortunes"
 out=$("$here/bin/agent-fortune"); [ -n "$out" ] && ! printf '%s' "$out" | grep -q '^%$'; check $? "agent-fortune prints an entry"
 [ "$("$here/bin/agent-fortune" --seed 5)" = "$("$here/bin/agent-fortune" --seed 5)" ]; check $? "--seed is repeatable"
 "$here/bin/agent-fortune" --seed nope 2>/dev/null; [ $? = 2 ]; check $? "--seed rejects a non-number"
