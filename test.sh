@@ -24,6 +24,8 @@ out=$("$here/bin/agent-fortune"); [ -n "$out" ] && ! printf '%s' "$out" | grep -
 "$here/bin/agent-fortune" --seed nope 2>/dev/null; [ $? = 2 ]; check $? "--seed rejects a non-number"
 "$here/bin/agent-fortune" --match TESTS | grep -qi tests; check $? "--match picks a fortune containing the word"
 "$here/bin/agent-fortune" --match zzzqqq 2>/dev/null; [ $? = 1 ]; check $? "--match with no hit exits 1"
+[ "$("$here/bin/agent-fortune" --all | awk 'BEGIN{RS=""} END{print NR}')" = "$n" ]; check $? "--all prints every fortune as its own paragraph"
+"$here/bin/agent-fortune" --all --json >/dev/null 2>&1; [ $? = 2 ]; check $? "--all with --json is rejected"
 "$here/bin/agent-fortune" --json | python3 -c 'import json,sys;json.load(sys.stdin)["systemMessage"]'; check $? "--json is valid JSON"
 
 cat > "$S" <<'J'
